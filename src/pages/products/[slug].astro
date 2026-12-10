@@ -1,11 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { products } from "../../data/products";
-export const prerender = true;
-export function getStaticPaths() {
-  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
-}
-const { product } = Astro.props;
+export const prerender = false;
+const product = products.find((entry) => entry.slug === Astro.params.slug);
+if (!product) return new Response("Not found", { status: 404 });
 ---
 <BaseLayout title={`${product.name} — Osh MFG`} description={product.description}>
   <section class="product-detail-page">

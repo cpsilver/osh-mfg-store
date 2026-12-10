@@ -1,0 +1,51 @@
+---
+import { safeReturnPath } from "../utils/auth";
+
+export const prerender = false;
+
+const returnTo = safeReturnPath(Astro.url.searchParams.get("returnTo"), Astro.url.origin);
+const hasError = Astro.url.searchParams.get("error") === "1";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ef" />
+    <title>Enter password — Osh MFG</title>
+    <style>
+      :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f5f3ef; color: #24231f; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+      main { width: min(100%, 390px); }
+      .brand { display: block; margin-bottom: 48px; color: inherit; font-size: 15px; font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
+      .eyebrow { margin: 0 0 12px; color: #77736b; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+      h1 { margin: 0; font-size: clamp(32px, 8vw, 42px); font-weight: 500; letter-spacing: -.065em; line-height: 1.05; }
+      .intro { margin: 14px 0 32px; color: #77736b; font-size: 14px; line-height: 1.6; }
+      label { display: block; margin-bottom: 9px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      input { width: 100%; height: 50px; border: 1px solid #d5d1c9; border-radius: 0; background: #fff; padding: 0 14px; color: inherit; font: inherit; outline: none; }
+      input:focus { border-color: #24231f; box-shadow: 0 0 0 1px #24231f; }
+      button { width: 100%; min-height: 50px; margin-top: 14px; border: 0; background: #24231f; color: #fff; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      button:hover { background: #44413a; }
+      .error { margin: 0 0 18px; color: #a2382d; font-size: 13px; }
+      .footnote { margin: 26px 0 0; color: #8c887f; font-size: 11px; line-height: 1.5; }
+      @media (max-width: 480px) { .brand { margin-bottom: 40px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/login" aria-label="Osh MFG">Osh mfg.</a>
+      <p class="eyebrow">PRIVATE STORE</p>
+      <h1>Enter password</h1>
+      <p class="intro">This store is currently private. Enter the shared password to continue.</p>
+      {hasError && <p class="error" role="alert">That password did not match. Please try again.</p>}
+      <form method="post" action="/api/auth/login">
+        <input type="hidden" name="returnTo" value={returnTo} />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required autofocus />
+        <button type="submit">Continue</button>
+      </form>
+      <p class="footnote">Osh MFG · Vancouver, Canada</p>
+    </main>
+  </body>
+</html>

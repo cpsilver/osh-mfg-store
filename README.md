@@ -16,15 +16,21 @@ npm install
 cp .dev.vars.example .dev.vars
 ```
 
-Open `.dev.vars` and replace the placeholder with your Stripe **test** secret key (`sk_test_...`).
+Open `.dev.vars` and replace the placeholders:
+
+- `STRIPE_SECRET_KEY`: your Stripe **test** secret key (`sk_test_...`)
+- `SITE_PASSWORD`: the password shared with site visitors
+- `SESSION_SECRET`: a separate random value with at least 32 bytes of entropy (for example, generate one with `openssl rand -hex 32`)
+
+Keep `.dev.vars` private; it is ignored by Git.
 
 Then:
 
 ```bash
-npm run dev
+npm run dev:worker
 ```
 
-Open the local address Astro prints, normally http://localhost:4321.
+This builds the site and starts the local Cloudflare Worker, including the auth gate for pages and static assets. Open the local address Wrangler prints. `npm run dev` remains available for Astro hot-reload work, but use `npm run dev:worker` to test the complete authentication and asset flow.
 
 ### Font previews
 
@@ -47,21 +53,25 @@ Use only Stripe test keys and test card details while testing.
    npx wrangler login
    ```
 
-3. Set the secret on the Worker (use your Stripe **test** secret key):
+3. Set all three secrets on the Worker (use your Stripe **test** secret key and a long random session secret):
 
    ```bash
    npx wrangler secret put STRIPE_SECRET_KEY
+   npx wrangler secret put SITE_PASSWORD
+   npx wrangler secret put SESSION_SECRET
    ```
 
-4. Deploy:
+   Enter each value when Wrangler prompts. `SITE_PASSWORD` is the shared site password. `SESSION_SECRET` must be a different random secret with at least 32 bytes of entropy; generate a value with `openssl rand -hex 32`.
+
+4. Deploy the Worker:
 
    ```bash
    npm run deploy
    ```
 
-Wrangler will print your public `workers.dev` URL. Share that URL with testers.
+Wrangler will print your `workers.dev` URL. Visitors are redirected to `/login` until they enter `SITE_PASSWORD`; successful logins last seven days. The Worker secret values are never included in the site bundle.
 
-For automatic deployments on every Git push, connect the repository to Cloudflare Workers Builds in the Cloudflare dashboard. Use `npm run build` as the build command. Keep `STRIPE_SECRET_KEY` configured as a Worker secret.
+For automatic deployments on every Git push, connect the repository to Cloudflare Workers Builds in the Cloudflare dashboard. Use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Configure `STRIPE_SECRET_KEY`, `SITE_PASSWORD`, and `SESSION_SECRET` as Worker secrets in the dashboard.
 
 ## 4. Change the products
 

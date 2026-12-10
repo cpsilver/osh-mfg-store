@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
+    "dev:worker": "npm run build && wrangler dev --local",
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy"
