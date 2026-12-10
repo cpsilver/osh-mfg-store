@@ -73,47 +73,77 @@ document.querySelectorAll("[data-detail-add]").forEach((button) => button.addEve
   button.textContent = "Added";
 }));
 
-// Product cards preview each image on hover and support touch swipes.
+// Product cards auto-preview on hover-capable devices and support touch swipes.
 document.querySelectorAll("[data-gallery]").forEach((gallery) => {
   let images = [];
   try { images = JSON.parse(gallery.dataset.images || "[]"); } catch {}
   let index = 0;
-  const img = gallery.querySelector("[data-gallery-image]");
+  const track = gallery.querySelector("[data-gallery-track]");
+  const canHover = () => window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)").matches;
+  const slides = track ? [...track.querySelectorAll("[data-gallery-image]")] : [];
   let hoverTimer;
   let startX;
+  let dragging = false;
   let suppressClick = false;
-  const render = () => {
-    if (img && images[index]) img.src = images[index];
+  const render = (offset = 0, immediate = false) => {
+    if (!track) return;
+    slides.forEach((slide, slideIndex) => {
+      if (slideIndex === index) slide.removeAttribute("aria-hidden");
+      else slide.setAttribute("aria-hidden", "true");
+    });
+    track.style.transition = immediate ? "none" : "";
+    track.style.transform = `translate3d(calc(${-index * 100}% + ${offset}px), 0, 0)`;
   };
   const stopHoverPreview = (reset = false) => {
     clearInterval(hoverTimer);
     if (reset) {
       index = 0;
-      render();
+      render(0, true);
     }
   };
   gallery.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse" || images.length < 2) return;
+    if (event.pointerType !== "mouse" || !canHover() || images.length < 2) return;
     stopHoverPreview();
     hoverTimer = setInterval(() => {
+      if (!canHover()) {
+        stopHoverPreview(true);
+        return;
+      }
       index = (index + 1) % images.length;
-      render();
+      render(0, true);
     }, 750);
   });
-  gallery.addEventListener("pointerleave", () => stopHoverPreview(true));
+  gallery.addEventListener("pointerleave", (event) => {
+    stopHoverPreview(event.pointerType === "mouse" && canHover());
+  });
   gallery.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch" || event.pointerType === "pen") startX = event.clientX;
+    if ((event.pointerType !== "touch" && event.pointerType !== "pen") || images.length < 2) return;
+    startX = event.clientX;
+    dragging = true;
+    suppressClick = false;
+    if (event.isTrusted) gallery.setPointerCapture(event.pointerId);
+    render(0, true);
+  });
+  gallery.addEventListener("pointermove", (event) => {
+    if (!dragging || startX === undefined) return;
+    render(event.clientX - startX, true);
   });
   gallery.addEventListener("pointerup", (event) => {
-    if (startX === undefined) return;
+    if (!dragging || startX === undefined) return;
     const distance = event.clientX - startX;
     startX = undefined;
-    if (Math.abs(distance) < 35 || images.length < 2) return;
-    index = (index + (distance < 0 ? 1 : -1) + images.length) % images.length;
+    dragging = false;
+    if (Math.abs(distance) >= Math.max(35, gallery.clientWidth * 0.15)) {
+      index = (index + (distance < 0 ? 1 : -1) + images.length) % images.length;
+      suppressClick = true;
+    }
     render();
-    suppressClick = true;
   });
-  gallery.addEventListener("pointercancel", () => { startX = undefined; });
+  gallery.addEventListener("pointercancel", () => {
+    startX = undefined;
+    dragging = false;
+    render();
+  });
   gallery.addEventListener("click", (event) => {
     if (!suppressClick) return;
     event.preventDefault();

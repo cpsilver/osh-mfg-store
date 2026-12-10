@@ -259,3 +259,11 @@ h1,h2,h3,.red-label-product-name,.header-brand{font-family:inherit}
   .detail-gallery img{flex:0 0 100%;width:100%;scroll-snap-align:start}
 }
 @media(hover:none){.gallery-arrow{opacity:1}}
+
+.product-summary{display:flex;align-items:stretch;gap:10px}
+.product-copy{min-width:0}
+.product-fabric-swatch{display:block;flex:0 0 44px;width:44px;height:44px;aspect-ratio:1;align-self:center;background-color:var(--swatch-color);clip-path:polygon(0 4%,5% 0,10% 4%,15% 0,20% 4%,25% 0,30% 4%,35% 0,40% 4%,45% 0,50% 4%,55% 0,60% 4%,65% 0,70% 4%,75% 0,80% 4%,85% 0,90% 4%,95% 0,100% 4%,96% 9%,100% 14%,96% 19%,100% 24%,96% 29%,100% 34%,96% 39%,100% 44%,96% 49%,100% 54%,96% 59%,100% 64%,96% 69%,100% 74%,96% 79%,100% 84%,96% 89%,100% 94%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%,4% 91%,0 86%,4% 81%,0 76%,4% 71%,0 66%,4% 61%,0 56%,4% 51%,0 46%,4% 41%,0 36%,4% 31%,0 26%,4% 21%,0 16%,4% 11%,0 6%)}
+.product-copy .product-name h2{line-height:1.2}
+.product-copy .product-color,.product-copy .product-price{margin:1px 0 0;line-height:1.2}
+@media(max-width:700px){.product-summary{gap:7px}.product-fabric-swatch{flex-basis:40px;width:40px;height:40px}}
+.product-image-track{display:grid;grid-auto-columns:100%;grid-auto-flow:column;grid-template-rows:100%;width:100%;height:100%;transition:transform .28s ease}

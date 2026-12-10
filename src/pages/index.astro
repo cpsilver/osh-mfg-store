@@ -1,6 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { products, categories } from "../data/products";
+
+const swatchColors: Record<string, string> = {
+  Black: "#292824",
+  Navy: "#26313c",
+  Grey: "#858582",
+  Red: "#752c2e",
+  "Cool Grey": "#777b7d",
+  "Chocolate Brown": "#49342b",
+  Brown: "#49372e",
+  Camel: "#a4815d",
+  Sage: "#737b68",
+  White: "#dedbd1",
+  Blue: "#516c83",
+  "Black / Blue Gradient": "#303c4d",
+  Tortoise: "#60442e",
+  Indigo: "#283c59",
+};
 ---
 <BaseLayout title="Osh MFG" description="Osh MFG — clothing, footwear and accessories.">
   <section class="splash" aria-label="Osh MFG collection">
@@ -27,13 +44,20 @@ import { products, categories } from "../data/products";
           <article class="product-card" data-category={product.category} data-red-label={product.redLabel ? "true" : "false"} data-product-card>
             <div class="product-image-wrap" data-gallery data-images={JSON.stringify(product.images)}>
               <a class="product-image-link" href={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
-                <img src={product.images[0]} alt={product.alt} loading="lazy" data-gallery-image />
+                <div class="product-image-track" data-gallery-track>
+                  {product.images.map((src, index) => <img src={src} alt={product.alt} loading="lazy" aria-hidden={index > 0 ? "true" : undefined} draggable="false" data-gallery-image />)}
+                </div>
               </a>
             </div>
             <div class="product-information">
-              <a class="product-name" href={`/products/${product.slug}`}><h2>{product.name}</h2></a>
-              <p class="product-color">{product.colour}</p>
-              <p class="product-price" data-currency-price data-base-price={product.price} data-market-prices={JSON.stringify(product.marketPrices ?? {})}>${product.price.toFixed(2)}</p>
+              <div class="product-summary">
+                <span class="product-fabric-swatch" style={`--swatch-color: ${swatchColors[product.colour] ?? "#777"}`} role="img" aria-label={`${product.colour} fabric swatch placeholder`}></span>
+                <div class="product-copy">
+                  <a class="product-name" href={`/products/${product.slug}`}><h2>{product.name}</h2></a>
+                  <p class="product-color">{product.colour}</p>
+                  <p class="product-price" data-currency-price data-base-price={product.price} data-market-prices={JSON.stringify(product.marketPrices ?? {})}>${product.price.toFixed(2)}</p>
+                </div>
+              </div>
               {product.soldOut ? (
                 <div class="quick-add-row"><span class="sold-out-label">Sold Out</span></div>
               ) : (
