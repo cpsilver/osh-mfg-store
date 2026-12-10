@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products } from "../../data/products";
+export const prerender = true;
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+---
+<BaseLayout title={`${product.name} — Osh MFG`} description={product.description}>
+  <section class="product-detail-page">
+    <div class="detail-gallery" role="region" aria-label="Product images" tabindex="0">
+      {product.images.map((src, index) => <img src={src} alt={`${product.alt} ${index + 1}`} loading={index ? "lazy" : "eager"} />)}
+    </div>
+    <div class="detail-information">
+      <div class="detail-title-row"><h1>{product.name}</h1></div>
+      <p class="detail-colour">{product.colour}</p>
+      <p class="detail-price" data-currency-price data-base-price={product.price} data-market-prices={JSON.stringify(product.marketPrices ?? {})}>${product.price.toFixed(2)}</p>
+      <p class="detail-description">{product.description}</p>
+      {product.soldOut ? <p class="detail-sold-out">Sold out</p> : <>
+        <div class="detail-size-heading"><span>Size</span></div>
+        <div class="detail-sizes">{product.sizes.map((size) => {
+          const isSoldOut = product.soldOutSizes?.includes(size) ?? false;
+          return <button type="button" class:list={["detail-size", { "is-sold-out": isSoldOut }]} data-detail-size data-size={size} disabled={isSoldOut} aria-label={isSoldOut ? `${size}, sold out` : `Select size ${size}`}>{size}</button>;
+        })}</div>
+        <button type="button" class="detail-add-button" data-detail-add data-product-id={product.id} data-product-name={product.name} data-product-colour={product.colour} data-product-price={product.price} data-product-market-prices={JSON.stringify(product.marketPrices ?? {})} data-product-image={product.images[0]}>Add to bag</button>
+      </>}
+      <div class="detail-divider detail-divider-details"></div>
+      <details><summary>Details <span>＋</span></summary><ul>{product.details.map((detail) => <li>{detail}</li>)}</ul></details>
+      <details><summary>Shipping <span>＋</span></summary><p>Free worldwide shipping on orders over <span data-currency-price data-base-price="290" data-currency-precision="0">$290</span>.</p></details>
+      <p class="test-store-note">Test store. Orders and payments are for demonstration only.</p>
+    </div>
+  </section>
+</BaseLayout>

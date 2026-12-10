@@ -1,0 +1,5 @@
+---
+export const prerender = false;
+const fontPreview = Astro.url.searchParams.get("fonts") === "test";
+return Astro.redirect(`${fontPreview ? "/?fonts=test" : "/"}#bag-drawer`, 302);
+---

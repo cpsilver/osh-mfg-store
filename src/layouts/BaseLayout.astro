@@ -1,0 +1,78 @@
+---
+const { title = "Osh MFG", description = "Osh MFG — clothing and objects." } = Astro.props;
+const useTestFonts = Astro.url.searchParams.get("fonts") === "test";
+import "../styles/global.css";
+import { markets } from "../utils/market-pricing";
+---
+<!doctype html>
+<html lang="en" class:list={{ "font-test": useTestFonts }}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    {!useTestFonts && <link rel="stylesheet" href="https://use.typekit.net/vje7bpz.css" />}
+    <script is:inline>document.documentElement.classList.toggle("font-test", new URLSearchParams(window.location.search).get("fonts") === "test");</script>
+    <title>{title}</title>
+  </head>
+  <body class:list={{ "has-splash": Astro.url.pathname === "/" }}>
+    <div class="announcement" data-announcement>
+      <span>FREE WORLDWIDE SHIPPING ON ORDERS OVER <span data-currency-price data-base-price="290" data-currency-precision="0">$290</span></span>
+      <button type="button" class="announcement-close" data-close-announcement aria-label="Close shipping announcement">×</button>
+    </div>
+    <header class="site-header">
+      <a class="header-brand" href="/" aria-label="Osh MFG home">Osh mfg.</a>
+      <nav class="header-right" aria-label="Main navigation">
+        <div class="header-catalog-links"><a href="/#catalog">Catalog</a><a href="/?category=red-label#catalog">Red Label</a></div>
+        <div class="header-account-links"><a href="/account">Account</a><button type="button" class="bag-trigger" data-open-bag aria-controls="bag-drawer" aria-expanded="false">Bag ( <span data-cart-count>0</span> )</button></div>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <button type="button" class="bag-overlay" data-bag-overlay aria-label="Close bag" hidden></button>
+    <aside class="bag-drawer" id="bag-drawer" data-bag-drawer role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" aria-hidden="true">
+      <div class="bag-drawer-header">
+        <h2 id="bag-drawer-title">Bag ( <span data-cart-count>0</span> )</h2>
+        <button type="button" data-close-bag aria-label="Close bag">×</button>
+      </div>
+      <div class="bag-drawer-items" data-cart-drawer-items>
+        <p class="empty-cart">Your bag is empty.</p><a href="/#catalog" class="continue-shopping" data-close-bag-link>Continue shopping</a>
+      </div>
+      <div class="bag-drawer-footer">
+        <div class="summary-line"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div>
+        <p class="summary-shipping">Taxes and shipping calculated at checkout.</p>
+        <button class="checkout-button" type="button" data-checkout disabled>Checkout</button>
+      </div>
+    </aside>
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-copy">
+        <h2 id="newsletter-title">Sign up for 10% off your first order</h2>
+        <p>Get offers, early access and more.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter-form>
+        <label class="visually-hidden" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Email address" required />
+        <button type="submit">SUBSCRIBE</button>
+        <p class="newsletter-status" data-newsletter-status role="status" hidden></p>
+      </form>
+    </section>
+    <div class="cart-toast" data-cart-toast role="status" aria-live="polite" aria-atomic="true">
+      <span data-toast-message>Added to bag</span><a href="#bag-drawer" data-open-bag aria-controls="bag-drawer" aria-expanded="false">View bag</a><button type="button" data-toast-close aria-label="Dismiss">×</button>
+    </div>
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://www.osh-mfg.com/pages/contact">Contact</a>
+        <a href="https://www.osh-mfg.com/pages/faqs">FAQs</a>
+        <a href="https://www.osh-mfg.com/policies/shipping-policy">Shipping &amp; Returns</a>
+        <a href="https://www.osh-mfg.com/pages/about">About</a>
+        <a href="https://www.instagram.com/oshmfg/">Instagram</a>
+      </nav>
+      <label class="currency-picker">
+        <span>Currency</span>
+        <select data-currency-picker aria-label="Currency">
+          {markets.map((market) => <option value={market.currency} selected={market.currency === "USD"}>{market.country} ({market.currency})</option>)}
+        </select>
+      </label>
+    </footer>
+    <script>import "../scripts/cart.js";</script>
+  </body>
+</html>

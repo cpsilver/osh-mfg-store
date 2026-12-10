@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { products, categories } from "../data/products";
+---
+<BaseLayout title="Osh MFG" description="Osh MFG — clothing, footwear and accessories.">
+  <section class="splash" aria-label="Osh MFG collection">
+    <img class="splash-image" src="https://www.osh-mfg.com/cdn/shop/files/IMG_45912.jpg?v=1768686135&width=2400" alt="Osh MFG outerwear campaign" fetchpriority="high" />
+    <div class="splash-location"><span>VANCOUVER, CANADA</span><time data-vancouver-time aria-label="Current local time in Vancouver">--:--:--</time></div>
+    <a class="splash-catalog-link" href="#catalog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m0 0 6-6m-6 6-6-6" /></svg><span>View Catalog</span></a>
+  </section>
+
+  <section class="catalog-section">
+    <aside class="category-sidebar" id="catalog" aria-label="Product categories">
+      <div class="category-list" data-category-list>
+        {categories.map((category, index) => <button type="button" class:list={["category-button", { active: index === 0, "red-label-category": category === "Red Label" }]} data-category-filter={category}>{category}</button>)}
+      </div>
+    </aside>
+    <div class="catalog-main">
+      <div class="catalog-topline"><span data-results-count>{products.length} products</span></div>
+      <p class="red-label-description" data-red-label-description hidden>The 'Red Label' is my deeper study of unique fabrics. Each piece is cut from cloth woven in Japan, at heirloom mills that have worked the same way for generations. Each item is made in small quantities due to the limited amount of fabric made each year.</p>
+      <div class="product-grid" data-product-grid>
+        {products.map((product) => (
+          <article class="product-card" data-category={product.category} data-red-label={product.redLabel ? "true" : "false"} data-product-card>
+            <div class="product-image-wrap" data-gallery data-images={JSON.stringify(product.images)}>
+              <a class="product-image-link" href={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
+                <img src={product.images[0]} alt={product.alt} loading="lazy" data-gallery-image />
+              </a>
+            </div>
+            <div class="product-information">
+              <a class="product-name" href={`/products/${product.slug}`}><h2>{product.name}</h2></a>
+              <p class="product-color">{product.colour}</p>
+              <p class="product-price" data-currency-price data-base-price={product.price} data-market-prices={JSON.stringify(product.marketPrices ?? {})}>${product.price.toFixed(2)}</p>
+              {product.soldOut ? (
+                <div class="quick-add-row"><span class="sold-out-label">Sold Out</span></div>
+              ) : (
+                <div class="quick-add-row"><span class="quick-add-label">QUICK ADD</span><div class="quick-sizes">
+                  {product.sizes.map((size) => {
+                    const isSoldOut = product.soldOutSizes?.includes(size) ?? false;
+                    return <button type="button" class:list={["quick-size", { "is-sold-out": isSoldOut }]} data-quick-add data-product-id={product.id} data-product-name={product.name} data-product-colour={product.colour} data-product-price={product.price} data-product-market-prices={JSON.stringify(product.marketPrices ?? {})} data-product-image={product.images[0]} data-size={size} disabled={isSoldOut} aria-label={isSoldOut ? `${size}, sold out` : `Add size ${size}`}>{size}</button>;
+                  })}
+                </div></div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="no-products" data-no-products hidden>No products in this category.</p>
+    </div>
+  </section>
+</BaseLayout>
