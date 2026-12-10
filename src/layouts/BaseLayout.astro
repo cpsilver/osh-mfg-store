@@ -24,9 +24,29 @@ import { markets } from "../utils/market-pricing";
       <a class="header-brand" href="/" aria-label="Osh MFG home">Osh mfg.</a>
       <nav class="header-right" aria-label="Main navigation">
         <div class="header-catalog-links"><a href="/#catalog">Catalog</a><a href="/?category=red-label#catalog">Red Label</a></div>
-        <div class="header-account-links"><a href="/account">Account</a><button type="button" class="bag-trigger" data-open-bag aria-controls="bag-drawer" aria-expanded="false">Bag ( <span data-cart-count>0</span> )</button></div>
+        <div class="header-account-links"><a href="/account">Account</a><button type="button" class="bag-trigger" data-open-bag aria-label="Open shopping bag" aria-controls="bag-drawer" aria-expanded="false"><span class="bag-trigger-label">Bag ( <span data-cart-count>0</span> )</span><span class="mobile-cart-count" aria-hidden="true"><span data-cart-count>0</span></span></button></div>
       </nav>
+      <div class="mobile-header-controls">
+        <button type="button" class="bag-trigger mobile-bag-trigger" data-open-bag aria-label="Open shopping bag" aria-controls="bag-drawer" aria-expanded="false">
+          <span class="mobile-cart-count" aria-hidden="true"><span data-cart-count>0</span></span>
+        </button>
+        <button type="button" class="mobile-menu-trigger" data-open-mobile-menu aria-label="Open navigation menu" aria-controls="mobile-menu-drawer" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </header>
+    <button type="button" class="mobile-menu-overlay" data-mobile-menu-overlay aria-label="Close navigation menu" hidden></button>
+    <aside class="mobile-menu-drawer" id="mobile-menu-drawer" data-mobile-menu-drawer role="dialog" aria-modal="true" aria-label="Mobile navigation menu" aria-hidden="true">
+      <a class="header-brand mobile-menu-brand" href="/" aria-label="Osh MFG home">Osh mfg.</a>
+      <nav class="mobile-menu-links" aria-label="Mobile navigation">
+        <a href="/#catalog">Catalog</a>
+        <a href="/?category=red-label#catalog">Red Label</a>
+        <a href="/account">Account</a>
+        <button type="button" class="mobile-menu-close" data-close-mobile-menu aria-label="Close navigation menu">
+          <span></span><span></span>
+        </button>
+      </nav>
+    </aside>
     <main><slot /></main>
     <button type="button" class="bag-overlay" data-bag-overlay aria-label="Close bag" hidden></button>
     <aside class="bag-drawer" id="bag-drawer" data-bag-drawer role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" aria-hidden="true">

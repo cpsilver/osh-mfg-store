@@ -272,6 +272,52 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && bagDrawer?.classList.contains("is-open")) closeBag();
 });
 
+const mobileMenu = document.querySelector("[data-mobile-menu-drawer]");
+const mobileMenuTriggers = document.querySelectorAll("[data-open-mobile-menu]");
+const mobileMenuOverlay = document.querySelector("[data-mobile-menu-overlay]");
+let mobileMenuFocusReturn;
+const closeMobileMenu = () => {
+  if (!mobileMenu) return;
+  mobileMenu.classList.remove("is-open");
+  mobileMenu.setAttribute("aria-hidden", "true");
+  mobileMenuTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+  if (mobileMenuOverlay) mobileMenuOverlay.hidden = true;
+  document.body.classList.remove("mobile-menu-open");
+  mobileMenuFocusReturn?.focus();
+};
+mobileMenuTriggers.forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    if (!mobileMenu) return;
+    mobileMenuFocusReturn = trigger;
+    mobileMenu.classList.add("is-open");
+    mobileMenu.setAttribute("aria-hidden", "false");
+    mobileMenuTriggers.forEach((item) => item.setAttribute("aria-expanded", "true"));
+    if (mobileMenuOverlay) mobileMenuOverlay.hidden = false;
+    document.body.classList.add("mobile-menu-open");
+    mobileMenu.querySelector("[data-close-mobile-menu]")?.focus();
+  });
+});
+mobileMenuOverlay?.addEventListener("click", closeMobileMenu);
+mobileMenu?.querySelector("[data-close-mobile-menu]")?.addEventListener("click", closeMobileMenu);
+mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMobileMenu));
+mobileMenu?.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')];
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu?.classList.contains("is-open")) closeMobileMenu();
+});
+
 const vancouverClock = document.querySelector("[data-vancouver-time]");
 if (vancouverClock) {
   const updateVancouverTime = () => {
