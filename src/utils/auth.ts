@@ -23,6 +23,10 @@ export function hasValidSessionSecret(secret: string | undefined): secret is str
   return typeof secret === "string" && textEncoder.encode(secret).byteLength >= 32;
 }
 
+export function isLoopbackHost(url: URL): boolean {
+  return url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
+}
+
 async function importSessionKey(secret: string, usage: KeyUsage[]): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     "raw",

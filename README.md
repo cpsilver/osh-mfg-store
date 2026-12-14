@@ -19,8 +19,8 @@ cp .dev.vars.example .dev.vars
 Open `.dev.vars` and replace the placeholders:
 
 - `STRIPE_SECRET_KEY`: your Stripe **test** secret key (`sk_test_...`)
-- `SITE_PASSWORD`: the password shared with site visitors
-- `SESSION_SECRET`: a separate random value with at least 32 bytes of entropy (for example, generate one with `openssl rand -hex 32`)
+- `SITE_PASSWORD`: the password shared with site visitors (not needed for localhost)
+- `SESSION_SECRET`: a separate random value with at least 32 bytes of entropy (not needed for localhost; for example, generate one with `openssl rand -hex 32`)
 
 Keep `.dev.vars` private; it is ignored by Git.
 
@@ -30,7 +30,7 @@ Then:
 npm run dev:worker
 ```
 
-This builds the site and starts the local Cloudflare Worker, including the auth gate for pages and static assets. Open the local address Wrangler prints. `npm run dev` remains available for Astro hot-reload work, but use `npm run dev:worker` to test the complete authentication and asset flow.
+This builds the site and starts the local Cloudflare Worker. Password authentication is bypassed on loopback addresses (`localhost`, `127.0.0.1`, and `::1`) in both local commands; deployed hosts still require the configured password. Open the local address Wrangler prints. Use `npm run dev:worker` for a full storefront preview, including public assets such as the splash images. `npm run dev` remains available for Astro hot-reload work, but does not serve the Cloudflare public asset binding in this setup.
 
 ### Font previews
 

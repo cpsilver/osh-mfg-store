@@ -50,21 +50,21 @@ export const products: Product[] = [
   {
     id: "cashmere-knit-navy", slug: "cashmere-wool-knit-sweater-navy", name: "Cashmere Wool Knit Sweater", category: "Tops", price: 195,
     description: "A soft V-neck knit made from Australian merino and organic cashmere, with traceable cashmere and a Basolan finish.",
-    details: ["70% Australian merino", "30% organic cashmere", "Traceable cashmere", "Basolan finish"],
+    details: ["Cashmere/Merino Blend", "Traceable Cashmere", "Basolan Finish"],
     images: [image("Navy.jpg?v=1792768600&width=1200"), image("blackqz2.jpg?v=1764207200&width=1200")],
     alt: "Navy cashmere wool V-neck sweater", sizes: ["XS", "S", "M", "L", "XL", "XXL"], colour: "Navy"
   },
   {
     id: "cashmere-knit-grey", slug: "cashmere-wool-knit-sweater-grey", name: "Cashmere Wool Knit Sweater", category: "Tops", price: 195,
     description: "A soft V-neck knit made from Australian merino and organic cashmere, with traceable cashmere and a Basolan finish.",
-    details: ["70% Australian merino", "30% organic cashmere", "Traceable cashmere", "Basolan finish"],
+    details: ["Cashmere/Merino Blend", "Traceable Cashmere", "Basolan Finish"],
     images: [image("Grey.jpg?v=1792768584&width=1200"), image("Navy.jpg?v=1792768600&width=1200")],
     alt: "Grey cashmere wool V-neck sweater", sizes: ["XS", "S", "M", "L", "XL", "XXL"], colour: "Grey"
   },
   {
     id: "cashmere-knit-red", slug: "cashmere-wool-knit-sweater-red", name: "Cashmere Wool Knit Sweater", category: "Tops", price: 195,
     description: "A soft V-neck knit made from Australian merino and organic cashmere, with traceable cashmere and a Basolan finish.",
-    details: ["70% Australian merino", "30% organic cashmere", "Traceable cashmere", "Basolan finish"],
+    details: ["Cashmere/Merino Blend", "Traceable Cashmere", "Basolan Finish"],
     images: [image("Red2.jpg?v=1792768533&width=1200"), image("Navy.jpg?v=1792768600&width=1200")],
     alt: "Red cashmere wool V-neck sweater", sizes: ["XS", "S", "M", "L", "XL", "XXL"], colour: "Red"
   },

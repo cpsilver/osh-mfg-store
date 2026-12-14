@@ -1,8 +1,16 @@
 import server from "@astrojs/cloudflare/entrypoints/server";
-import { hasValidSession, hasValidSessionSecret, isAuthExemptPath, loginRedirect, safeReturnPath, withNoCache } from "./utils/auth";
+import { hasValidSession, hasValidSessionSecret, isAuthExemptPath, isLoopbackHost, loginRedirect, safeReturnPath, withNoCache } from "./utils/auth";
 
 const fetch: typeof server.fetch = async (request, env, context) => {
   const url = new URL(request.url);
+  if (isLoopbackHost(url)) {
+    if (url.pathname === "/login" || url.pathname === "/login/") {
+      const returnPath = safeReturnPath(url.searchParams.get("returnTo"), url.origin);
+      return withNoCache(Response.redirect(new URL(returnPath, url.origin), 302));
+    }
+    return withNoCache(await server.fetch(request, env, context));
+  }
+
   if (isAuthExemptPath(url.pathname)) {
     return server.fetch(request, env, context);
   }

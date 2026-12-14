@@ -51,7 +51,6 @@ const swatchColors: Record<string, string> = {
             </div>
             <div class="product-information">
               <div class="product-summary">
-                <span class="product-fabric-swatch" style={`--swatch-color: ${swatchColors[product.colour] ?? "#777"}`} role="img" aria-label={`${product.colour} fabric swatch placeholder`}></span>
                 <div class="product-copy">
                   <a class="product-name" href={`/products/${product.slug}`}><h2>{product.name}</h2></a>
                   <p class="product-color">{product.colour}</p>
@@ -68,6 +67,12 @@ const swatchColors: Record<string, string> = {
                   })}
                 </div></div>
               )}
+              <div class="product-detail-strip">
+                <span class="product-fabric-swatch" style={`--swatch-color: ${swatchColors[product.colour] ?? "#777"}`} role="img" aria-label={`${product.colour} fabric swatch`}></span>
+                <ul class="product-detail-list" aria-label={`Details for ${product.name}`}>
+                  {product.details.slice(0, 3).map((detail) => <li>{detail}</li>)}
+                </ul>
+              </div>
             </div>
           </article>
         ))}

@@ -4,6 +4,7 @@ import {
   hasValidSession,
   hasValidSessionSecret,
   isAuthExemptPath,
+  isLoopbackHost,
   loginRedirect,
   safeReturnPath,
   withNoCache
@@ -11,6 +12,14 @@ import {
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
+  if (isLoopbackHost(context.url)) {
+    if (pathname === "/login" || pathname === "/login/") {
+      const returnPath = safeReturnPath(context.url.searchParams.get("returnTo"), context.url.origin);
+      return withNoCache(Response.redirect(new URL(returnPath, context.url.origin), 302));
+    }
+    return withNoCache(await next());
+  }
+
   if (isAuthExemptPath(pathname)) {
     return withNoCache(await next());
   }
