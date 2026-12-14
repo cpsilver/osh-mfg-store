@@ -234,9 +234,11 @@ html{scroll-behavior:auto}
   .mobile-menu-open{overflow:hidden}
 }
 
+@font-face{font-family:"Onest";src:url("/fonts/Onest-VariableFont_wght.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Onest";src:url("/fonts/Onest-VariableFont_wght.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:"National Park";src:url("/fonts/NationalPark-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"National Park";src:url("/fonts/NationalPark-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
-:root{font-family:"univers-next-pro",sans-serif}
+:root{font-family:"Onest",sans-serif}
 input,select,textarea{font:inherit}
 h1,h2,h3,.red-label-product-name,.header-brand{font-family:inherit}
 .font-test{font-family:"National Park",sans-serif}
